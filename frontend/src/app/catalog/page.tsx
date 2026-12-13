@@ -3,9 +3,11 @@ import ProductCard from '@/components/ProductCard'
 import { fetchProducts } from '@/lib/api'
 import type { Metadata } from 'next'
 
+export const revalidate = 3600
+
 export const metadata: Metadata = {
-  title: 'Catalog',
-  description: 'Browse our collection of premium mirrors and glass products. Bathroom mirrors, decorative mirrors, glass panels, and custom solutions. Shop now or request a quote.',
+  title: 'Katalog Cermin Custom, Standing Mirror & Wall Mirror',
+  description: 'Katalog cermin custom Amoraga Creative: standing mirror, standing mirror kayu, wall mirror, dan cermin kayu handcrafted dari Tulungagung dengan pengiriman seluruh Indonesia.',
   keywords: ['mirror catalog', 'glass products', 'cermin', 'kaca', 'bathroom mirror', 'decorative mirror', 'glass panel', 'standing mirror', 'wall mirror', 'mirror creation', 'wood creation', 'kaca cermin', 'cermin kayu estetik'],
   alternates: { canonical: '/catalog' },
 }
@@ -36,7 +38,7 @@ export default async function CatalogPage({
             <p className="text-warm-gray">Explore our collection of premium mirrors and glass products</p>
           </header>
 
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-10">
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-10">
             <a href="/catalog/standing-mirror" className="block p-4 bg-surface rounded-lg border border-border-light hover:border-olive transition-colors">
               <h2 className="font-display text-lg mb-1">Standing Mirror</h2>
               <p className="text-warm-gray text-sm">Cermin berdiri custom dengan frame kayu</p>
@@ -49,9 +51,17 @@ export default async function CatalogPage({
               <h2 className="font-display text-lg mb-1">Cermin Kayu</h2>
               <p className="text-warm-gray text-sm">Cermin dengan bingkai kayu estetik</p>
             </a>
+            <a href="/cermin-custom" className="block p-4 bg-surface rounded-lg border border-border-light hover:border-olive transition-colors">
+              <h2 className="font-display text-lg mb-1">Cermin Custom</h2>
+              <p className="text-warm-gray text-sm">Panduan memilih ukuran, bentuk, frame, dan finishing</p>
+            </a>
             <a href="/catalog/cnc-tulungagung" className="block p-4 bg-surface rounded-lg border border-border-light hover:border-olive transition-colors">
               <h2 className="font-display text-lg mb-1">CNC Kayu</h2>
               <p className="text-warm-gray text-sm">Jasa cutting dan ukiran CNC Tulungagung</p>
+            </a>
+            <a href="/catalog/standing-mirror-kayu" className="block p-4 bg-surface rounded-lg border border-border-light hover:border-olive transition-colors">
+              <h2 className="font-display text-lg mb-1">Standing Mirror Kayu</h2>
+              <p className="text-warm-gray text-sm">Cermin berdiri frame kayu solid custom</p>
             </a>
           </div>
 

@@ -1,6 +1,21 @@
 import type { Metadata } from 'next'
 import Script from 'next/script'
+import { Inter, Playfair_Display } from 'next/font/google'
 import './globals.css'
+
+const inter = Inter({
+  subsets: ['latin'],
+  weight: ['400', '500', '600'],
+  variable: '--font-inter',
+  display: 'swap',
+})
+
+const playfair = Playfair_Display({
+  subsets: ['latin'],
+  weight: ['400', '500'],
+  variable: '--font-playfair',
+  display: 'swap',
+})
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://amoraga.co.id'),
@@ -8,38 +23,7 @@ export const metadata: Metadata = {
     default: 'Amoraga Creative | Cermin Custom & Kaca Dekoratif Tulungagung',
     template: '%s | Amoraga Creative'
   },
-  description: 'Produsen cermin custom dan kaca dekoratif di Tulungagung, Jawa Timur. Standing mirror, wall mirror, cermin kayu estetik, kaca cermin custom. Pengiriman Surabaya, Malang, Jakarta, seluruh Indonesia.',
-  keywords: [
-    'cermin kayu',
-    'cermin kayu Tulungagung',
-    'CNC Tulungagung',
-    'CNC kayu Tulungagung',
-    'cutting CNC Tulungagung',
-    'ukiran CNC kayu',
-    'kerajinan kayu Tulungagung',
-    'cermin ukir kayu',
-    'frame cermin kayu',
-    'cermin custom Tulungagung',
-    'kaca cermin Surabaya',
-    'standing mirror Indonesia',
-    'wall mirror custom Jawa Timur',
-    'cermin kayu estetik',
-    'cermin dinding custom',
-    'kaca dekoratif Malang',
-    'mirror creation Indonesia',
-    'wood creation mirror',
-    'cermin berdiri custom',
-    'kaca cermin murah',
-    'cermin aesthetic',
-    'cermin minimalis',
-    'cermin kamar tidur',
-    'cermin ruang tamu',
-    'custom mirror Surabaya',
-    'standing mirror Tulungagung',
-    'wall mirror Surabaya',
-    'kaca cermin Jawa Timur',
-    'mirror', 'glass', 'kaca cermin', 'cermin custom', 'kaca dekoratif', 'glass panel'
-  ],
+  description: 'Produsen cermin custom dan kaca dekoratif di Tulungagung, Jawa Timur. Standing mirror, wall mirror, cermin kayu estetik, kaca cermin custom. Pengiriman ke Kediri, Blitar, Trenggalek, Malang, Surabaya, Jakarta, dan seluruh Indonesia.',
   authors: [{ name: 'Amoraga Creative' }],
   creator: 'Amoraga Creative',
   publisher: 'Amoraga Creative',
@@ -79,6 +63,8 @@ const jsonLdOrg = {
   logo: 'https://amoraga.co.id/logo.png',
   image: 'https://amoraga.co.id/logo.png',
   description: 'Produsen cermin custom dan kaca dekoratif di Tulungagung, Jawa Timur. Melayani standing mirror, wall mirror, cermin kayu estetik, dan kaca cermin custom dengan pengiriman ke seluruh Indonesia.',
+  slogan: 'Cermin Custom & Kaca Dekoratif Tulungagung',
+  knowsAbout: ['cermin custom', 'standing mirror', 'standing mirror kayu', 'wall mirror', 'cermin kayu estetik', 'kaca dekoratif', 'frame kayu', 'cermin LED', 'jasa laser cutting'],
   telephone: '+62-812-3448-0282',
   email: 'info@amoragacreative.com',
   address: {
@@ -100,6 +86,7 @@ const jsonLdOrg = {
     { '@type': 'City', name: 'Malang' },
     { '@type': 'City', name: 'Kediri' },
     { '@type': 'City', name: 'Blitar' },
+    { '@type': 'City', name: 'Trenggalek' },
     { '@type': 'State', name: 'Jawa Timur' },
     { '@type': 'Country', name: 'Indonesia' },
   ],
@@ -108,7 +95,7 @@ const jsonLdOrg = {
     { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday','Tuesday','Wednesday','Thursday','Friday'], opens: '08:00', closes: '17:00' },
     { '@type': 'OpeningHoursSpecification', dayOfWeek: 'Saturday', opens: '08:00', closes: '14:00' },
   ],
-  sameAs: ['https://maps.app.goo.gl/eT6t1d5qiLpffzJJA'],
+  sameAs: ['https://maps.app.goo.gl/eT6t1d5qiLpffzJJA', 'https://www.tiktok.com/@amoragacreative', 'https://s.shopee.co.id/9AQJuQRD9W', 'https://linktr.ee/Amoragagroup'],
   hasOfferCatalog: {
     '@type': 'OfferCatalog',
     name: 'Katalog Cermin & Kaca',
@@ -127,7 +114,7 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="id">
+    <html lang="id" className={`${inter.variable} ${playfair.variable}`}>
       <head>
         <link rel="icon" href="/logo.png" type="image/png" />
         <link rel="apple-touch-icon" href="/logo.png" />
@@ -147,7 +134,7 @@ export default function RootLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdOrg) }}
         />
-      <link rel="preload" href="/hero-bg-mobile.webp" as="image" type="image/webp" media="(max-width: 640px)" fetchPriority="high" /><link rel="preload" href="/hero-bg.webp" as="image" type="image/webp" media="(min-width: 641px)" fetchPriority="high" /></head>
+      <link rel="preload" href="/hero-bg-mobile.webp" as="image" type="image/webp" media="(max-width: 640px)" fetchPriority="high" /><link rel="preload" href="/hero-bg-tablet.webp" as="image" type="image/webp" media="(min-width: 641px) and (max-width: 1024px)" fetchPriority="high" /><link rel="preload" href="/hero-bg.webp" as="image" type="image/webp" media="(min-width: 1025px)" fetchPriority="high" /></head>
       <body className="bg-cream text-charcoal antialiased">
         {children}
       </body>

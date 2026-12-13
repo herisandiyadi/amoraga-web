@@ -1,7 +1,9 @@
 'use client'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import ChatWidget from './ChatWidget'
+import dynamic from 'next/dynamic'
+
+const ChatWidget = dynamic(() => import('./ChatWidget'), { ssr: false })
 
 const navLinks = [
   { href: '/', label: 'Home' },
@@ -17,7 +19,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
     <div className="min-h-screen flex flex-col">
       <header className="bg-surface/95 backdrop-blur border-b border-border-light sticky top-0 z-40">
         <nav className="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
-          <Link href="/" className="flex items-center gap-2"><img src="/logo.png" alt="Amoraga Creative" className="h-10 w-auto" /><span className="font-display text-xl tracking-wide hidden sm:inline">Amoraga Creative</span></Link>
+          <Link href="/" className="flex items-center gap-2"><img src="/logo-small.webp" alt="Amoraga Creative" width={160} height={146} className="h-10 w-auto" /><span className="font-display text-xl tracking-wide hidden sm:inline">Amoraga Creative</span></Link>
           <ul className="flex gap-8">
             {navLinks.map(link => (
               <li key={link.href}>

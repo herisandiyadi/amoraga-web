@@ -30,3 +30,7 @@ docker-compose.yml.bak
 
 # Prisma dev db
 dev.db
+
+# Local backups
+*.bak*
+backup-*/

@@ -28,6 +28,8 @@ services:
       OPENAI_API_KEY: ${OPENAI_API_KEY:-}
       OPENAI_MODEL: ${OPENAI_MODEL:-gpt-4o-mini}
       ADMIN_USERNAME: ${ADMIN_USERNAME:-admin}
+      ADMIN_RESET_CODE_HASH: ${ADMIN_RESET_CODE_HASH:-}
+      ADMIN_RESET_EXPIRES_AT: ${ADMIN_RESET_EXPIRES_AT:-}
       ADMIN_PASSWORD: ${ADMIN_PASSWORD:-admin123}
       UPLOAD_DIR: /app/uploads
     volumes:

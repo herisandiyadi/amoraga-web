@@ -17,10 +17,17 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const staticPages: MetadataRoute.Sitemap = [
     { url: `${base}/`, lastModified: now, changeFrequency: 'weekly', priority: 1 },
     { url: `${base}/catalog`, lastModified: now, changeFrequency: 'weekly', priority: 0.9 },
+    { url: `${base}/cermin-custom`, lastModified: now, changeFrequency: 'weekly', priority: 0.9 },
     { url: `${base}/catalog/standing-mirror`, lastModified: now, changeFrequency: 'weekly', priority: 0.85 },
+    { url: `${base}/catalog/standing-mirror-kayu`, lastModified: now, changeFrequency: 'weekly', priority: 0.85 },
     { url: `${base}/catalog/wall-mirror`, lastModified: now, changeFrequency: 'weekly', priority: 0.85 },
     { url: `${base}/catalog/cermin-kayu`, lastModified: now, changeFrequency: 'weekly', priority: 0.85 },
     { url: `${base}/catalog/cnc-tulungagung`, lastModified: now, changeFrequency: 'weekly', priority: 0.8 },
+    { url: `${base}/cermin-custom-kediri`, lastModified: now, changeFrequency: 'weekly', priority: 0.8 },
+    { url: `${base}/cermin-custom-blitar`, lastModified: now, changeFrequency: 'weekly', priority: 0.8 },
+    { url: `${base}/cermin-custom-trenggalek`, lastModified: now, changeFrequency: 'weekly', priority: 0.8 },
+    { url: `${base}/cermin-custom-malang`, lastModified: now, changeFrequency: 'weekly', priority: 0.8 },
+    { url: `${base}/cermin-custom-surabaya`, lastModified: now, changeFrequency: 'weekly', priority: 0.8 },
     { url: `${base}/about`, lastModified: now, changeFrequency: 'monthly', priority: 0.7 },
     { url: `${base}/contact`, lastModified: now, changeFrequency: 'monthly', priority: 0.7 },
   ]

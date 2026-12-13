@@ -14,8 +14,8 @@ const config: Config = {
         'warm-gray': '#6B6560',
       },
       fontFamily: {
-        display: ['Playfair Display', 'serif'],
-        body: ['Inter', 'sans-serif'],
+        display: ['var(--font-playfair)', 'serif'],
+        body: ['var(--font-inter)', 'sans-serif'],
       },
       spacing: {
         '18': '4.5rem',

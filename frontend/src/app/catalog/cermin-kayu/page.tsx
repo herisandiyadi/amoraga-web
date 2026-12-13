@@ -4,16 +4,32 @@ import Link from 'next/link'
 import { fetchProducts } from '@/lib/api'
 import type { Metadata } from 'next'
 
+export const revalidate = 3600
+
 export const metadata: Metadata = {
   title: 'Cermin Kayu Estetik & Handcrafted',
   description: 'Cermin dengan bingkai kayu natural, handcrafted di Tulungagung. Cermin kayu estetik untuk interior aesthetic, kamar tidur, kafe, dan bisnis. Pengiriman seluruh Indonesia.',
-  keywords: ['cermin kayu', 'cermin kayu Tulungagung', 'cermin kayu Surabaya', 'cermin kayu custom', 'cermin kayu Indonesia', 'cermin kayu', 'kaca cermin', 'cermin estetik'],
   alternates: { canonical: '/catalog/cermin-kayu' },
   openGraph: {
     title: 'Cermin Kayu Estetik & Handcrafted | Amoraga Creative',
     description: 'Cermin dengan bingkai kayu natural, handcrafted di Tulungagung. Cermin kayu estetik untuk interior aesthetic, kamar tidur, kafe, dan bisnis. Pengiriman seluruh Indonesia.',
     type: 'website',
   },
+}
+
+const faqJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: [
+    {
+      '@type': 'Question',
+      name: 'Bagaimana cara merawat frame kayu pada cermin kayu?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Cukup dilap dengan kain kering atau sedikit lembap. Hindari paparan air berlebih dan sinar matahari langsung agar finishing kayu tetap awet. Untuk noda membandel, gunakan kain lembut tanpa bahan kimia keras.',
+      },
+    },
+  ],
 }
 
 export default async function CerminKayuPage() {
@@ -35,7 +51,7 @@ export default async function CerminKayuPage() {
           </nav>
 
           <header className="mb-10">
-            <h1 className="font-display text-4xl mb-4">Cermin Kayu</h1>
+            <h1 className="font-display text-4xl mb-4">Cermin Kayu Custom Tulungagung</h1>
             <p className="text-warm-gray max-w-2xl">Cermin kayu estetik menggabungkan keindahan material alami dengan fungsi reflektif. Setiap frame kami kerjakan tangan di workshop Tulungagung dengan material kayu pilihan dan finishing yang tahan lama.</p>
           </header>
 
@@ -48,6 +64,15 @@ export default async function CerminKayuPage() {
               <li>Cocok untuk interior aesthetic, boho, Japandi, rustic</li>
               <li>Produksi handcrafted dengan quality control ketat</li>
             </ul>
+          </section>
+
+          <section className="mb-12">
+            <h2 className="font-display text-2xl mb-4">Cermin Kayu untuk Dinding dan Cermin Berdiri</h2>
+            <p className="text-warm-gray max-w-3xl leading-relaxed">
+              Selain cermin dinding berframe kayu, kami juga membuat <Link href="/catalog/standing-mirror-kayu" className="text-olive underline">standing mirror kayu</Link> untuk
+              kamar tidur, ruang ganti, dan boutique. Jika Anda membutuhkan cermin berdiri dengan
+              opsi ukuran custom, lihat koleksi <Link href="/catalog/standing-mirror" className="text-olive underline">standing mirror</Link> kami.
+            </p>
           </section>
 
           <h2 className="font-display text-2xl mb-6">Available Cermin Kayu Products</h2>
@@ -71,6 +96,24 @@ export default async function CerminKayuPage() {
               </a>
             </div>
           )}
+
+          <section className="mt-16 bg-surface p-6 lg:p-8 rounded-lg border border-border-light">
+            <h2 className="font-display text-2xl mb-6">Pertanyaan Seputar Cermin Kayu</h2>
+            <div className="space-y-6">
+              <div>
+                <h3 className="font-medium mb-2">Bagaimana cara merawat frame kayu pada cermin kayu?</h3>
+                <p className="text-warm-gray text-sm leading-relaxed">
+                  Cukup dilap dengan kain kering atau sedikit lembap. Hindari paparan air
+                  berlebih dan sinar matahari langsung agar finishing kayu tetap awet. Untuk noda
+                  membandel, gunakan kain lembut tanpa bahan kimia keras.
+                </p>
+              </div>
+            </div>
+          </section>
+          <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
+          />
         </div>
       </section>
     </Layout>

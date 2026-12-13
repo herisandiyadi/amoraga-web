@@ -10,26 +10,26 @@ export async function fetchProducts(params?: { category?: string; featured?: boo
   if (params?.category) url.searchParams.set('category', params.category);
   if (params?.featured) url.searchParams.set('featured', 'true');
   if (params?.search) url.searchParams.set('search', params.search);
-  const res = await fetch(url.toString(), { cache: 'no-store' });
+  const res = await fetch(url.toString(), { next: { revalidate: 3600 } });
   return res.json();
 }
 
 export async function fetchProduct(id: string) {
   const base = getBaseUrl();
-  const res = await fetch(`${base}/api/products/${id}`, { cache: 'no-store' });
+  const res = await fetch(`${base}/api/products/${id}`, { next: { revalidate: 3600 } });
   return res.json();
 }
 
 export async function fetchContent(key: string) {
   const base = getBaseUrl();
-  const res = await fetch(`${base}/api/content/${key}`, { cache: 'no-store' });
+  const res = await fetch(`${base}/api/content/${key}`, { next: { revalidate: 3600 } });
   if (!res.ok) return null;
   return res.json();
 }
 
 export async function fetchTestimonials() {
   const base = getBaseUrl();
-  const res = await fetch(`${base}/api/testimonials`, { cache: 'no-store' });
+  const res = await fetch(`${base}/api/testimonials`, { next: { revalidate: 3600 } });
   return res.json();
 }
 

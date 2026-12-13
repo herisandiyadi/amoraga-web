@@ -27,6 +27,15 @@ function trim(text: string, max: number) {
   return t.length <= max ? t : t.slice(0, max - 1).replace(/\s+\S*$/, '') + '…'
 }
 
+function getCategoryLink(p: any) {
+  const text = `${p.name || ''} ${p.category || ''}`.toLowerCase()
+  if (text.includes('standing') && text.includes('kayu')) return { href: '/catalog/standing-mirror-kayu', label: 'Standing Mirror Kayu' }
+  if (text.includes('standing')) return { href: '/catalog/standing-mirror', label: 'Standing Mirror' }
+  if (text.includes('wall')) return { href: '/catalog/wall-mirror', label: 'Wall Mirror' }
+  if (text.includes('kayu')) return { href: '/catalog/cermin-kayu', label: 'Cermin Kayu' }
+  return { href: '/catalog', label: 'Catalog' }
+}
+
 export async function generateMetadata({ params }: { params: { id: string } }): Promise<Metadata> {
   const p = await getProduct(params.id)
   if (!p) return { title: 'Product Not Found', robots: { index: false, follow: false } }
@@ -52,6 +61,17 @@ export default async function ProductPage({ params }: { params: { id: string } }
 
   const images: string[] = Array.isArray(p.images) ? p.images : []
   const waUrl = `https://wa.me/6281234480282?text=${encodeURIComponent(`Halo Amoraga Creative, saya tertarik dengan ${p.name}`)}`
+  const categoryLink = getCategoryLink(p)
+  const breadcrumbJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: SITE },
+      { '@type': 'ListItem', position: 2, name: 'Catalog', item: `${SITE}/catalog` },
+      { '@type': 'ListItem', position: 3, name: categoryLink.label, item: `${SITE}${categoryLink.href}` },
+      { '@type': 'ListItem', position: 4, name: p.name, item: `${SITE}/products/${p.id}` },
+    ],
+  }
 
   const jsonLd = {
     '@context': 'https://schema.org',
@@ -74,9 +94,10 @@ export default async function ProductPage({ params }: { params: { id: string } }
   return (
     <Layout>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd).replace(/</g, '\\u003c') }} />
       <section className="max-w-6xl mx-auto px-6 py-12 w-full">
         <nav aria-label="Breadcrumb" className="text-sm text-warm-gray mb-8">
-          <Link href="/" className="hover:text-olive">Home</Link> / <Link href="/catalog" className="hover:text-olive">Catalog</Link> / <span className="text-charcoal">{p.name}</span>
+          <Link href="/" className="hover:text-olive">Home</Link> / <Link href="/catalog" className="hover:text-olive">Catalog</Link> / <Link href={categoryLink.href} className="hover:text-olive">{categoryLink.label}</Link> / <span className="text-charcoal">{p.name}</span>
         </nav>
         <div className="grid md:grid-cols-2 gap-10">
           <div>
@@ -129,6 +150,14 @@ export default async function ProductPage({ params }: { params: { id: string } }
               </div>
             )}
             <Link href="/catalog" className="inline-block mt-8 text-sm text-olive hover:underline">← Back to catalog</Link>
+            <div className="mt-8 border-t border-border-light pt-6">
+              <h2 className="font-display text-lg mb-3">Kategori terkait</h2>
+              <div className="flex flex-wrap gap-3 text-sm">
+                <Link href={categoryLink.href} className="text-olive underline">{categoryLink.label}</Link>
+                <Link href="/cermin-custom" className="text-olive underline">Cermin Custom</Link>
+                <Link href="/catalog/standing-mirror-kayu" className="text-olive underline">Standing Mirror Kayu</Link>
+              </div>
+            </div>
           </div>
         </div>
       </section>
