@@ -18,6 +18,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${base}/`, lastModified: now, changeFrequency: 'weekly', priority: 1 },
     { url: `${base}/catalog`, lastModified: now, changeFrequency: 'weekly', priority: 0.9 },
     { url: `${base}/cermin-custom`, lastModified: now, changeFrequency: 'weekly', priority: 0.9 },
+    { url: `${base}/jasa-cnc-laser`, lastModified: now, changeFrequency: 'weekly', priority: 0.85 },
     { url: `${base}/catalog/standing-mirror`, lastModified: now, changeFrequency: 'weekly', priority: 0.85 },
     { url: `${base}/catalog/standing-mirror-kayu`, lastModified: now, changeFrequency: 'weekly', priority: 0.85 },
     { url: `${base}/catalog/wall-mirror`, lastModified: now, changeFrequency: 'weekly', priority: 0.85 },

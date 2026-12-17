@@ -42,3 +42,13 @@
 ## Detail lengkap
 
 Lihat [llms-full.txt](https://amoraga.co.id/llms-full.txt) untuk daftar produk, FAQ, dan halaman kota.
+
+## Jasa CNC, Laser & Ukir
+- Halaman daftar harga: https://amoraga.co.id/jasa-cnc-laser
+- Katalog PDF: https://amoraga.co.id/katalog/daftar-harga-cnc-ukir-laser-marking-metal.pdf
+- Jasa CNC router: harga per material/ketebalan/tingkat kerumitan motif (Renggang/Sedang/Rapat); contoh HMR/MDF 3 mm mulai Rp30.000, ACP 3 mm mulai Rp100.000.
+- Jasa ukir kayu CNC: mulai Rp75.000/m2; relief 3D kayu lunak mulai Rp150.000/m2, kayu keras mulai Rp250.000/m2.
+- Jasa ukir batu alam: batu paras mulai Rp200.000/m2, andesit mulai Rp250.000/m2, marmer/granit mulai Rp400.000/m2.
+- Jasa laser cutting non-metal: mulai Rp5.000/menit, minimum order Rp50.000.
+- Jasa laser marking metal (fiber, maks 20x20 cm): mulai Rp25.000/pcs, partai mulai Rp7.500/pcs.
+- Admin Laser / CS 1: 0831-3026-9888; CS 2: 0812-3448-0282; cs@amoraga.co.id. Senin-Sabtu 08.00-17.00 WIB.
