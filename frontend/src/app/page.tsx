@@ -325,11 +325,32 @@ export default async function Home() {
       </section>
 
 
+      {/* Jasa CNC & Laser */}
+      <section className="py-20 lg:py-28 bg-cream/60 border-t border-border-light">
+        <div className="max-w-4xl mx-auto px-6 text-center">
+          <p className="text-sm uppercase tracking-[0.2em] text-olive mb-6">
+            05 — Jasa CNC &amp; Laser
+          </p>
+          <h2 className="font-display text-4xl lg:text-5xl leading-tight mb-6">
+            Jasa CNC, ukir, dan laser cutting di Tulungagung
+          </h2>
+          <p className="text-lg text-warm-gray leading-relaxed">
+            Selain cermin custom, workshop Amoraga di Tulungagung melayani jasa CNC router,
+            ukir kayu, laser cutting, dan laser marking untuk kebutuhan interior, signage,
+            dan produk custom. Layanan tersedia untuk Tulungagung dan kota-kota sekitar di
+            Jawa Timur — Kediri, Blitar, Trenggalek, Malang, dan Surabaya. Lihat daftar
+            layanan dan tabel harga{" "}
+            <Link href="/jasa-cnc-laser" className="text-olive underline">jasa CNC &amp; laser</Link>{" "}
+            kami.
+          </p>
+        </div>
+      </section>
+
       {/* FAQ */}
       <section className="py-20 lg:py-24 bg-surface border-t border-border-light">
         <div className="max-w-4xl mx-auto px-6">
           <p className="text-sm uppercase tracking-[0.2em] text-olive mb-6 text-center">
-            05 — FAQ
+            06 — FAQ
           </p>
           <h2 className="font-display text-4xl text-center leading-tight mb-10">
             Pertanyaan umum seputar cermin custom
