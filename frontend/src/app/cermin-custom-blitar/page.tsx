@@ -173,6 +173,12 @@ export default async function CerminCustomBlitarPage() {
             </div>
           </section>
 
+          <p className="text-warm-gray text-sm leading-relaxed max-w-3xl mb-12">
+            Di luar cermin custom, kami juga menyediakan 
+            <Link href="/jasa-cnc-laser" className="text-olive underline">jasa CNC dan ukir untuk pelanggan Blitar</Link>
+             — lengkap dengan daftar harga CNC, ukir, dan laser yang dapat diunduh.
+          </p>
+
           <section className="mb-12 text-center bg-surface p-8 rounded-lg border border-border-light">
             <h2 className="font-display text-2xl mb-3">Diskusikan Cermin Custom Blitar Anda</h2>
             <p className="text-warm-gray max-w-xl mx-auto mb-6">Kirimkan ukuran dan referensi desain yang Anda inginkan. Kami bantu memilih model yang sesuai untuk ruangan Anda.</p>

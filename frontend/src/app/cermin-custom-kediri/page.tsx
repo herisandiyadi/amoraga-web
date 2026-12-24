@@ -228,6 +228,12 @@ export default async function CerminCustomKediriPage() {
             </div>
           </section>
 
+          <p className="text-warm-gray text-sm leading-relaxed max-w-3xl mb-12">
+            Selain cermin, workshop kami juga melayani 
+            <Link href="/jasa-cnc-laser" className="text-olive underline">jasa laser cutting untuk Kediri dan sekitarnya</Link>
+             — lengkap dengan daftar harga CNC, ukir, dan laser yang dapat diunduh.
+          </p>
+
           <section className="mb-12 text-center bg-surface p-8 rounded-lg border border-border-light">
             <h2 className="font-display text-2xl mb-3">Pesan Cermin Custom untuk Kediri</h2>
             <p className="text-warm-gray max-w-xl mx-auto mb-6">

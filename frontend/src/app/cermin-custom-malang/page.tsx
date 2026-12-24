@@ -221,6 +221,12 @@ export default async function CerminCustomMalangPage() {
             </div>
           </section>
 
+          <p className="text-warm-gray text-sm leading-relaxed max-w-3xl mb-12">
+            Untuk kebutuhan signage dan interior usaha, tersedia pula 
+            <Link href="/jasa-cnc-laser" className="text-olive underline">jasa CNC router dan laser cutting untuk Malang</Link>
+             — lengkap dengan daftar harga CNC, ukir, dan laser yang dapat diunduh.
+          </p>
+
           <section className="mb-12 text-center bg-surface p-8 rounded-lg border border-border-light">
             <h2 className="font-display text-2xl mb-3">Buat Cermin Custom untuk Malang</h2>
             <p className="text-warm-gray max-w-xl mx-auto mb-6">Ceritakan kebutuhan rumah atau usaha Anda. Kami bantu menentukan ukuran, bentuk, dan frame yang paling sesuai.</p>

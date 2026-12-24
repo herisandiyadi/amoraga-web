@@ -79,6 +79,22 @@ function faqJsonLd(c: JasaContent) {
           text: `Amoraga Creative di Tulungagung, Jawa Timur, buka ${c.jamOperasional}. Admin Laser / CS 1: ${c.waAdmin}, CS 2: ${c.waCs}, email ${c.email}.`,
         },
       },
+      {
+        '@type': 'Question',
+        name: 'Apakah jasa CNC & laser Amoraga melayani luar Tulungagung?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'Ya. Workshop Amoraga Creative di Tulungagung melayani jasa CNC router, ukir, laser cutting, dan laser marking untuk Kediri, Blitar, Trenggalek, Malang, Surabaya, dan pemesanan jarak jauh ke seluruh Indonesia. File desain dikirim melalui WhatsApp dan hasil produksi dapat diambil di workshop atau dikirim.',
+        },
+      },
+      {
+        '@type': 'Question',
+        name: 'Bagaimana cara memesan jasa laser cutting dari luar kota?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'Kirim file desain siap vektor (DXF/AI/CDR/SVG skala 1:1) ke Admin Laser melalui WhatsApp 0831-3026-9888. Admin mengecek kategori motif dan mengonfirmasi penawaran sebelum produksi; setelah selesai, hasil dapat diambil di workshop Tulungagung atau dikirim ke alamat Anda.',
+        },
+      },
     ],
   }
 }
@@ -182,6 +198,81 @@ export default async function JasaCncLaserPage() {
               {i === markingIdx && <Ketentuan title="Ketentuan marking metal" items={c.ketentuanMarking} />}
             </div>
           ))}
+
+          <section className="mb-12">
+            <h2 className="font-display text-2xl mb-3">Area Layanan Jasa CNC &amp; Laser</h2>
+            <p className="text-warm-gray leading-relaxed max-w-3xl mb-8">
+              Workshop Amoraga Creative di Tulungagung melayani pemesanan jasa CNC router, ukir
+              kayu dan batu alam, laser cutting, serta laser marking untuk pelanggan di
+              Tulungagung dan kota-kota di Jawa Timur. File desain dapat dikirim melalui
+              WhatsApp untuk dicek dan dihitung biayanya; hasil produksi dapat diambil langsung
+              di workshop atau dikirim ke alamat Anda.
+            </p>
+            <div className="grid md:grid-cols-2 gap-6">
+              <div>
+                <h3 className="font-display text-xl mb-2">Jasa CNC &amp; Laser Kediri</h3>
+                <p className="text-warm-gray text-sm leading-relaxed">
+                  Kediri berjarak sekitar 45 km dari workshop kami di Tulungagung, sehingga
+                  pemesanan jasa cnc laser Kediri dapat dilakukan tanpa datang langsung: kirim
+                  file desain, kami konfirmasi biaya, lalu hasil potongan atau ukiran diambil
+                  atau dikirim. Layanan ini sering dipakai untuk signage toko dan kafe, panel
+                  dekoratif interior, hingga part custom berbahan akrilik, MDF, dan ACP.
+                </p>
+              </div>
+              <div>
+                <h3 className="font-display text-xl mb-2">Jasa CNC &amp; Laser Blitar</h3>
+                <p className="text-warm-gray text-sm leading-relaxed">
+                  Untuk pelanggan di Blitar, sekitar 50 km dari Tulungagung, jasa cnc laser
+                  Blitar kami melayani pemotongan dan pengukiran untuk kebutuhan interior rumah,
+                  dekorasi usaha, dan produk kayu custom. Konsultasi bahan dan motif dapat
+                  dilakukan melalui WhatsApp sebelum produksi dimulai.
+                </p>
+              </div>
+              <div>
+                <h3 className="font-display text-xl mb-2">Jasa CNC &amp; Laser Trenggalek</h3>
+                <p className="text-warm-gray text-sm leading-relaxed">
+                  Trenggalek adalah kota terdekat dari workshop kami, sekitar 30 km, sehingga
+                  jasa cnc laser Trenggalek praktis untuk order yang membutuhkan pengambilan
+                  langsung. Selain CNC dan laser cutting, pelanggan Trenggalek juga dapat memesan
+                  ukir kayu, ukir batu alam, dan laser marking untuk souvenir atau identitas
+                  usaha.
+                </p>
+              </div>
+              <div>
+                <h3 className="font-display text-xl mb-2">Jasa CNC &amp; Laser Malang</h3>
+                <p className="text-warm-gray text-sm leading-relaxed">
+                  Pelanggan di Malang, sekitar 110 km dari Tulungagung, dapat memesan jasa cnc
+                  laser Malang secara jarak jauh: file desain dikirim via WhatsApp, penawaran
+                  dikonfirmasi admin, dan hasil produksi dikirim setelah selesai. Kebutuhan yang
+                  umum antara lain maket, huruf timbul dan signage kafe, panel interior, serta
+                  komponen produk custom.
+                </p>
+              </div>
+              <div>
+                <h3 className="font-display text-xl mb-2">Jasa CNC &amp; Laser Surabaya</h3>
+                <p className="text-warm-gray text-sm leading-relaxed">
+                  Untuk kebutuhan bisnis dan interior di Surabaya, sekitar 160 km dari workshop
+                  kami, jasa cnc laser Surabaya melayani pemotongan CNC dan laser untuk signage,
+                  display produk, panel dekoratif, hingga laser marking metal untuk tumbler dan
+                  souvenir perusahaan. Seluruh proses pemesanan dapat dilakukan melalui WhatsApp.
+                </p>
+              </div>
+              <div>
+                <h3 className="font-display text-xl mb-2">Jasa CNC &amp; Laser Seluruh Indonesia</h3>
+                <p className="text-warm-gray text-sm leading-relaxed">
+                  Di luar Jawa Timur, jasa cnc laser indonesia dari Amoraga Creative tetap dapat
+                  dipesan secara jarak jauh: kirim file desain melalui WhatsApp, admin mengecek
+                  kategori motif dan memberikan penawaran, lalu hasil produksi dikirim ke alamat
+                  Anda di seluruh Indonesia.
+                </p>
+              </div>
+            </div>
+            <p className="text-warm-gray text-sm leading-relaxed mt-8">
+              Mau tanya biaya untuk kota Anda? Hubungi Admin Laser melalui WhatsApp{' '}
+              <a href={waLink(c.waAdmin)} target="_blank" rel="noopener noreferrer" className="text-olive underline">{c.waAdmin}</a>{' '}
+              dengan mengirimkan file desain atau contoh kebutuhan Anda.
+            </p>
+          </section>
 
           <section className="mb-12 bg-surface p-6 rounded-lg border border-border-light">
             <h2 className="font-display text-2xl mb-3">Download Katalog &amp; Order</h2>

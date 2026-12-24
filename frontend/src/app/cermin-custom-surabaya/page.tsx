@@ -190,6 +190,12 @@ export default async function CerminCustomSurabayaPage() {
             </div>
           </section>
 
+          <p className="text-warm-gray text-sm leading-relaxed max-w-3xl mb-12">
+            Selain cermin pesanan, kami juga melayani 
+            <Link href="/jasa-cnc-laser" className="text-olive underline">jasa laser cutting dan marking metal untuk Surabaya</Link>
+             — lengkap dengan daftar harga CNC, ukir, dan laser yang dapat diunduh.
+          </p>
+
           <section className="mb-12 text-center bg-surface p-8 rounded-lg border border-border-light">
             <h2 className="font-display text-2xl mb-3">Pesan Cermin Custom Surabaya</h2>
             <p className="text-warm-gray max-w-xl mx-auto mb-6">Sampaikan kebutuhan rumah atau bisnis Anda. Kami bantu wujudkan cermin custom dari workshop Tulungagung.</p>
